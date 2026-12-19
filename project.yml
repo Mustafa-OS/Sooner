@@ -1,0 +1,37 @@
+name: Sooner
+options:
+  bundleIdPrefix: london.sooner
+  deploymentTarget: { iOS: "18.0" }
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_STRICT_CONCURRENCY: complete
+    ADAPTY_SDK_KEY: ""          # Adapty public SDK key, if you add the paywall back
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DUO_SDK"
+
+targets:
+  Sooner:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Paywall/**"        # remove this line to build the Adapty paywall
+      - path: Resources/england-waits.json
+        buildPhase: resources
+      - path: Resources/uk-outline.json
+        buildPhase: resources
+      - path: Resources/outcodes.json
+        buildPhase: resources
+    info:
+      path: Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: london.sooner.ios
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"     # iPhone + iPad
+        CODE_SIGN_STYLE: Automatic
